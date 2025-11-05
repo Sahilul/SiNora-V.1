@@ -1,0 +1,49 @@
+RewriteEngine On
+RewriteBase /sinora/
+
+# Redirect from root to login
+RewriteRule ^$ modules/auth/login.php [L]
+RewriteRule ^index\.php$ modules/auth/login.php [L]
+
+# Clean URLs for modules
+RewriteRule ^login/?$ modules/auth/login.php [L]
+RewriteRule ^logout/?$ modules/auth/logout.php [L]
+RewriteRule ^dashboard/?$ modules/dashboard/index.php [L]
+
+# Rapat routes
+RewriteRule ^rapat/?$ modules/rapat/index.php [L]
+RewriteRule ^rapat/buat/?$ modules/rapat/buat.php [L]
+RewriteRule ^rapat/detail/([0-9]+)/?$ modules/rapat/detail.php?id=$1 [L,QSA]
+RewriteRule ^rapat/edit/([0-9]+)/?$ modules/rapat/edit.php?id=$1 [L,QSA]
+RewriteRule ^rapat/kehadiran/([0-9]+)/?$ modules/rapat/kehadiran.php?id=$1 [L,QSA]
+RewriteRule ^rapat/dokumentasi/([0-9]+)/?$ modules/rapat/dokumentasi.php?id=$1 [L,QSA]
+RewriteRule ^rapat/cetak/([0-9]+)/?$ modules/rapat/cetak.php?id=$1 [L,QSA]
+RewriteRule ^rapat/download-pdf/([0-9]+)/?$ modules/rapat/download-pdf.php?id=$1 [L,QSA]
+RewriteRule ^rapat/arsip/?$ modules/rapat/arsip.php [L]
+
+# Guru routes
+RewriteRule ^guru/?$ modules/guru/index.php [L]
+RewriteRule ^guru/tambah/?$ modules/guru/tambah.php [L]
+RewriteRule ^guru/edit/([0-9]+)/?$ modules/guru/edit.php?id=$1 [L,QSA]
+
+# Users routes
+RewriteRule ^users/?$ modules/users/index.php [L]
+RewriteRule ^users/tambah/?$ modules/users/tambah.php [L]
+RewriteRule ^users/edit/([0-9]+)/?$ modules/users/edit.php?id=$1 [L,QSA]
+
+# Setting route
+RewriteRule ^setting/?$ modules/setting/index.php [L]
+
+# Prevent direct access to includes folder
+RewriteRule ^includes/ - [F,L]
+
+# Prevent access to sql folder
+RewriteRule ^sql/ - [F,L]
+
+# Allow access to assets folder (CSS, JS, images)
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^assets/ - [L]
+
+# Allow access to uploads folder
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^uploads/ - [L]

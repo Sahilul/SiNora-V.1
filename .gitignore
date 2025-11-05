@@ -1,0 +1,27 @@
+# Vendor folder (Composer dependencies)
+/vendor/
+
+# Composer lock file
+composer.lock
+
+# Uploads
+/uploads/*
+!/uploads/.gitkeep
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+*.bak
+*.old

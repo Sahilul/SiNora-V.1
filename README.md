@@ -73,7 +73,7 @@ Login: admin / admin123
 
 ## 🔑 Default Accounts
 
-- **Admin**: admin / admin123
+- **Admin**: admin / admin
 - **Notulis**: notulis1 / notulis123
 
 ## 🌐 Clean URLs
